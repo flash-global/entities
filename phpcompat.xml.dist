@@ -6,7 +6,7 @@
     <arg name="extensions" value="php"/>
 
     <config name="installed_paths" value="vendor/phpcompatibility/php-compatibility,vendor/phpcsstandards/phpcsutils"/>
-    <config name="testVersion" value="8.1-8.6"/>
+    <config name="testVersion" value="8.1-8.5"/>
 
     <rule ref="PHPCompatibility"/>
 

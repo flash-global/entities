@@ -6,7 +6,7 @@ Entities descriptors and helpers
 
 ## Requirements
 
-Version 3 requires PHP 8.1 or later and is tested up to PHP 8.6. Applications still running on PHP 7.x must stay on version 1.
+Version 3 requires PHP 8.1 or later and is tested up to PHP 8.5. Applications still running on PHP 7.x must stay on version 1.
 
 ## Upgrading from 1.x to 3.0
 

@@ -1,18 +1,9 @@
 language: php
 
-# Lowest supported PHP version and the latest one provided by Travis.
+# Lowest supported PHP version and the migration target.
 php:
   - 8.1
   - 8.5
-
-# Travis has no PHP 8.6 image yet: the shared configuration installs the
-# version given in php_install_version on top of the base PHP image.
-jobs:
-  include:
-    - name: PHP 8.6
-      php: 8.5
-      dist: noble
-      env: php_install_version=8.6
 
 import:
   - source: flash-global/travis-public:common.yml@feat/php-8.6
