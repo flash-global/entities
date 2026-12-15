@@ -22,7 +22,7 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
     /**
      * AbstractEntity constructor.
      *
-     * @param null $data
+     * @param array|\ArrayObject|\Iterator|null $data
      */
     public function __construct($data = null)
     {
@@ -162,9 +162,9 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
     /**
      * @param mixed $offset
      *
-     * @return mixed
+     * @return bool
      */
-    public function offsetExists($offset)
+    public function offsetExists(mixed $offset): bool
     {
         $method = 'get' . $this->toCamelCase($offset);
 
@@ -176,7 +176,7 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
      *
      * @return mixed
      */
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         $method = 'get' . $this->toCamelCase($this->mapFrom($offset));
         if (method_exists($this, $method)) {
@@ -190,28 +190,35 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
      * @param mixed $offset
      * @param mixed $value
      *
-     * @return mixed
+     * @return void
      * @throws Exception
      */
-    public function offsetSet($offset, $value)
+    public function offsetSet(mixed $offset, mixed $value): void
     {
         $method = 'set' . $this->toCamelCase($this->mapFrom($offset));
         if (method_exists($this, $method)) {
-            return $this->$method($value);
+            $this->$method($value);
+
+            return;
         }
 
         throw new Exception(sprintf('Undefined property %s', $offset));
     }
 
     /**
+     * Reset the property to null. Unknown properties are ignored: creating
+     * dynamic properties is deprecated since PHP 8.2.
+     *
      * @param mixed $offset
      *
-     * @return mixed
+     * @return void
      */
-    public function offsetUnset($offset)
+    public function offsetUnset(mixed $offset): void
     {
         $property = lcfirst($this->toCamelCase($offset));
 
-        $this->$property = null;
+        if (property_exists($this, $property)) {
+            $this->$property = null;
+        }
     }
 }

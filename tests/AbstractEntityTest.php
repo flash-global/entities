@@ -2,11 +2,13 @@
 
 namespace Tests\Fei\Entity;
 
-use Codeception\Test\Unit;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\TestCase;
 use Fei\Entity\AbstractEntity;
 use Fei\Entity\Exception;
 
-class AbstractEntityTest extends Unit
+class AbstractEntityTest extends TestCase
 {
 
     public function testArrayAccessOffsetExists()
@@ -58,9 +60,24 @@ class AbstractEntityTest extends Unit
         $entity['non-existent-property'] = 'test';
     }
 
-    /**
-     * @dataProvider CamelToSnakeDataProvider
-     */
+    public function testArrayAccessOffsetUnsetIgnoresUnknownProperty()
+    {
+        $entity = new TestEntity();
+
+        unset($entity['non_existent_property']);
+
+        $this->assertArrayNotHasKey('nonExistentProperty', get_object_vars($entity));
+    }
+
+    public function testArrayAccessOffsetExistsWithIsset()
+    {
+        $entity = new TestEntity();
+
+        $this->assertTrue(isset($entity['field']));
+        $this->assertFalse(isset($entity['non_existent_property']));
+    }
+
+    #[DataProvider('camelToSnakeDataProvider')]
     public function testCamelToSnakeCaseConversion($camel, $snake)
     {
         $entity = new TestEntity();
@@ -68,7 +85,7 @@ class AbstractEntityTest extends Unit
         $this->assertEquals($snake, $entity->toSnakeCase($camel));
     }
 
-    public function CamelToSnakeDataProvider()
+    public static function camelToSnakeDataProvider(): array
     {
         return [
             ["camelCase", "camel_case"],
@@ -77,9 +94,7 @@ class AbstractEntityTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider SnakeToCamelDataProvider
-     */
+    #[DataProvider('snakeToCamelDataProvider')]
     public function testSnakeToCamelCaseConversion($snake, $camel)
     {
         $entity = new TestEntity();
@@ -87,7 +102,7 @@ class AbstractEntityTest extends Unit
         $this->assertEquals($camel, $entity->toCamelCase($snake));
     }
 
-    public function SnakeToCamelDataProvider()
+    public static function snakeToCamelDataProvider(): array
     {
         return [
             ["snake_case", "SnakeCase"],
@@ -132,9 +147,7 @@ class AbstractEntityTest extends Unit
         $this->assertEquals($unmappedExpectedData, $entity->toArray());
     }
 
-    /**
-     * @depends testEntityHydrationAndConversionToArray
-     */
+    #[Depends('testEntityHydrationAndConversionToArray')]
     public function testHydrationFromArrayObject()
     {
         $entity = new TestEntity();
@@ -146,9 +159,7 @@ class AbstractEntityTest extends Unit
 
     }
 
-    /**
-     * @depends testEntityHydrationAndConversionToArray
-     */
+    #[Depends('testEntityHydrationAndConversionToArray')]
     public function testHydrationFromIterator()
     {
         $entity = new TestEntity();

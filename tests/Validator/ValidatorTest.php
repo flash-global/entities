@@ -1,12 +1,12 @@
 <?php
 
-    namespace Tests\Fei\Service\Mailer\Validator;
+    namespace Tests\Fei\Entity\Validator;
 
-    use Codeception\Test\Unit;
+    use PHPUnit\Framework\TestCase;
     use Fei\Entity\EntityInterface;
     use Fei\Entity\Validator\AbstractValidator;
 
-    class MailValidatorTest extends Unit
+    class ValidatorTest extends TestCase
     {
 
         public function testErrorAddition()
@@ -15,7 +15,7 @@
 
             $validator->addError('attr', 'msg');
 
-            $this->assertAttributeEquals(array('attr' => array('msg')), 'errors', $validator);
+            $this->assertSame(['attr' => ['msg']], $validator->getErrors());
 
         }
 
@@ -39,7 +39,7 @@
     {
         public function validate(EntityInterface $entity)
         {
-
+            return true;
         }
 
     }

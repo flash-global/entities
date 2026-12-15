@@ -13,5 +13,5 @@
     </rule>
 
     <file>src</file>
-    <exclude-pattern>*/test/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
 </ruleset>

@@ -7,6 +7,7 @@ use Fei\Entity\EntitySet;
 use Fei\Entity\Extractor\JsonApiExtractException;
 use Fei\Entity\Extractor\JsonApiExtractor;
 use Fei\Entity\PaginatedEntitySet;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -18,13 +19,12 @@ class JsonApiExtractorTest extends TestCase
 {
 
     /**
-     * @dataProvider dataForTestExtract
-     *
      * @param mixed           $input
      * @param mixed           $expected
      * @param \Exception|null $triggerException
      */
-    public function testExtract($input, $expected, \Exception $triggerException = null)
+    #[DataProvider('dataForTestExtract')]
+    public function testExtract($input, $expected, ?\Exception $triggerException = null)
     {
 
         if ($triggerException) {
@@ -37,7 +37,7 @@ class JsonApiExtractorTest extends TestCase
         $this->assertEquals($expected, $result);
     }
 
-    public function dataForTestExtract()
+    public static function dataForTestExtract(): array
     {
         return [
             [

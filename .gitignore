@@ -1,5 +1,4 @@
-# Created by .ignore support plugin (hsz.mobi)
 .idea/
 vendor/
-tests/_output
 composer.lock
+.phpunit.cache/
