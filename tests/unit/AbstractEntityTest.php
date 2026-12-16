@@ -2,13 +2,11 @@
 
 namespace Tests\Fei\Entity;
 
-use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Depends;
-use PHPUnit\Framework\TestCase;
+use Codeception\Test\Unit;
 use Fei\Entity\AbstractEntity;
 use Fei\Entity\Exception;
 
-class AbstractEntityTest extends TestCase
+class AbstractEntityTest extends Unit
 {
 
     public function testArrayAccessOffsetExists()
@@ -87,7 +85,9 @@ class AbstractEntityTest extends TestCase
         $this->assertFalse(isset($entity['non_existent_property']));
     }
 
-    #[DataProvider('camelToSnakeDataProvider')]
+    /**
+     * @dataProvider CamelToSnakeDataProvider
+     */
     public function testCamelToSnakeCaseConversion($camel, $snake)
     {
         $entity = new TestEntity();
@@ -95,7 +95,7 @@ class AbstractEntityTest extends TestCase
         $this->assertEquals($snake, $entity->toSnakeCase($camel));
     }
 
-    public static function camelToSnakeDataProvider(): array
+    public function CamelToSnakeDataProvider()
     {
         return [
             ["camelCase", "camel_case"],
@@ -104,7 +104,9 @@ class AbstractEntityTest extends TestCase
         ];
     }
 
-    #[DataProvider('snakeToCamelDataProvider')]
+    /**
+     * @dataProvider SnakeToCamelDataProvider
+     */
     public function testSnakeToCamelCaseConversion($snake, $camel)
     {
         $entity = new TestEntity();
@@ -112,7 +114,7 @@ class AbstractEntityTest extends TestCase
         $this->assertEquals($camel, $entity->toCamelCase($snake));
     }
 
-    public static function snakeToCamelDataProvider(): array
+    public function SnakeToCamelDataProvider()
     {
         return [
             ["snake_case", "SnakeCase"],
@@ -157,7 +159,9 @@ class AbstractEntityTest extends TestCase
         $this->assertEquals($unmappedExpectedData, $entity->toArray());
     }
 
-    #[Depends('testEntityHydrationAndConversionToArray')]
+    /**
+     * @depends testEntityHydrationAndConversionToArray
+     */
     public function testHydrationFromArrayObject()
     {
         $entity = new TestEntity();
@@ -169,7 +173,9 @@ class AbstractEntityTest extends TestCase
 
     }
 
-    #[Depends('testEntityHydrationAndConversionToArray')]
+    /**
+     * @depends testEntityHydrationAndConversionToArray
+     */
     public function testHydrationFromIterator()
     {
         $entity = new TestEntity();

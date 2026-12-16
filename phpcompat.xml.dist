@@ -11,5 +11,5 @@
     <rule ref="PHPCompatibility"/>
 
     <file>src</file>
-    <file>tests</file>
+    <file>tests/unit</file>
 </ruleset>

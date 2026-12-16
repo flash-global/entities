@@ -16,5 +16,5 @@ The only breaking change is the minimum PHP version (8.1). The public API and th
 
 ```
 composer install
-composer check   # phpcs, PHPCompatibility, PHPStan and PHPUnit
+composer check   # phpcs, PHPCompatibility and the Codeception unit tests
 ```

@@ -3,10 +3,10 @@
 
     namespace Tests\Fei\Entity;
 
-    use PHPUnit\Framework\TestCase;
+    use Codeception\Test\Unit;
     use Fei\Entity\PaginatedEntitySet;
 
-    class PaginatedEntitySetTest extends TestCase
+    class PaginatedEntitySetTest extends Unit
     {
         public function testCurrentPageAccessors()
         {

@@ -9,11 +9,11 @@
 namespace Tests\Fei\Entity;
 
 
-use PHPUnit\Framework\TestCase;
+use Codeception\Test\Unit;
 use Fei\Entity\EntityInterface;
 use Fei\Entity\EntitySet;
 
-class EntitySetTest extends TestCase
+class EntitySetTest extends Unit
 {
 
     public function testRecursiveArrayExport()
@@ -33,7 +33,7 @@ class EntitySetTest extends TestCase
 
         $this->assertTrue($set->isEmpty());
 
-        $set[] = $this->createStub(EntityInterface::class);
+        $set[] = $this->createMock(EntityInterface::class);
 
         $this->assertFalse($set->isEmpty());
     }
