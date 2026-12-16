@@ -7,6 +7,7 @@ namespace Fei\Entity;
  *
  * @package Fei\Entity
  */
+#[\AllowDynamicProperties]
 abstract class AbstractEntity implements \ArrayAccess, EntityInterface
 {
     /**
@@ -162,9 +163,10 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
     /**
      * @param mixed $offset
      *
-     * @return bool
+     * @return mixed
      */
-    public function offsetExists(mixed $offset): bool
+    #[\ReturnTypeWillChange]
+    public function offsetExists($offset)
     {
         $method = 'get' . $this->toCamelCase($offset);
 
@@ -176,7 +178,8 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
      *
      * @return mixed
      */
-    public function offsetGet(mixed $offset): mixed
+    #[\ReturnTypeWillChange]
+    public function offsetGet($offset)
     {
         $method = 'get' . $this->toCamelCase($this->mapFrom($offset));
         if (method_exists($this, $method)) {
@@ -190,35 +193,30 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
      * @param mixed $offset
      * @param mixed $value
      *
-     * @return void
+     * @return mixed
      * @throws Exception
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    #[\ReturnTypeWillChange]
+    public function offsetSet($offset, $value)
     {
         $method = 'set' . $this->toCamelCase($this->mapFrom($offset));
         if (method_exists($this, $method)) {
-            $this->$method($value);
-
-            return;
+            return $this->$method($value);
         }
 
         throw new Exception(sprintf('Undefined property %s', $offset));
     }
 
     /**
-     * Reset the property to null. Unknown properties are ignored: creating
-     * dynamic properties is deprecated since PHP 8.2.
-     *
      * @param mixed $offset
      *
-     * @return void
+     * @return mixed
      */
-    public function offsetUnset(mixed $offset): void
+    #[\ReturnTypeWillChange]
+    public function offsetUnset($offset)
     {
         $property = lcfirst($this->toCamelCase($offset));
 
-        if (property_exists($this, $property)) {
-            $this->$property = null;
-        }
+        $this->$property = null;
     }
 }

@@ -11,7 +11,6 @@
     }
   ],
   "require": {
-    "php": "^8.1"
   },
   "require-dev": {
     "phpcompatibility/php-compatibility": "^10.0@alpha",

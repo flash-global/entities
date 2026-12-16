@@ -60,13 +60,23 @@ class AbstractEntityTest extends TestCase
         $entity['non-existent-property'] = 'test';
     }
 
-    public function testArrayAccessOffsetUnsetIgnoresUnknownProperty()
+    public function testArrayAccessOffsetUnsetOnUnknownPropertyKeepsLegacyBehaviour()
     {
         $entity = new TestEntity();
 
         unset($entity['non_existent_property']);
 
-        $this->assertArrayNotHasKey('nonExistentProperty', get_object_vars($entity));
+        $this->assertSame(['nonExistentProperty' => null], get_object_vars($entity));
+    }
+
+    public function testArrayAccessOffsetSetReturnsSetterResult()
+    {
+        $entity = new TestEntity();
+
+        $this->assertNull($entity->offsetSet('field', 'test'));
+
+        $fluent = new FluentTestEntity();
+        $this->assertSame($fluent, $fluent->offsetSet('field', 'test'));
     }
 
     public function testArrayAccessOffsetExistsWithIsset()
@@ -274,5 +284,22 @@ class TestEntity extends AbstractEntity
     public function setBooleanField($booleanField)
     {
         $this->booleanField = $booleanField;
+    }
+}
+
+class FluentTestEntity extends AbstractEntity
+{
+    protected $field;
+
+    public function getField()
+    {
+        return $this->field;
+    }
+
+    public function setField($field)
+    {
+        $this->field = $field;
+
+        return $this;
     }
 }
