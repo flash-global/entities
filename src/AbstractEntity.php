@@ -23,7 +23,7 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
     /**
      * AbstractEntity constructor.
      *
-     * @param array|\ArrayObject|\Iterator|null $data
+     * @param null $data
      */
     public function __construct($data = null)
     {
