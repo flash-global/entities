@@ -7,6 +7,7 @@ namespace Fei\Entity;
  *
  * @package Fei\Entity
  */
+#[\AllowDynamicProperties]
 abstract class AbstractEntity implements \ArrayAccess, EntityInterface
 {
     /**
@@ -164,6 +165,7 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
      *
      * @return mixed
      */
+    #[\ReturnTypeWillChange]
     public function offsetExists($offset)
     {
         $method = 'get' . $this->toCamelCase($offset);
@@ -176,6 +178,7 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
      *
      * @return mixed
      */
+    #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
         $method = 'get' . $this->toCamelCase($this->mapFrom($offset));
@@ -193,6 +196,7 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
      * @return mixed
      * @throws Exception
      */
+    #[\ReturnTypeWillChange]
     public function offsetSet($offset, $value)
     {
         $method = 'set' . $this->toCamelCase($this->mapFrom($offset));
@@ -208,6 +212,7 @@ abstract class AbstractEntity implements \ArrayAccess, EntityInterface
      *
      * @return mixed
      */
+    #[\ReturnTypeWillChange]
     public function offsetUnset($offset)
     {
         $property = lcfirst($this->toCamelCase($offset));

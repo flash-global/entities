@@ -11,17 +11,33 @@
     }
   ],
   "require": {
+    "php": "^8.1"
   },
   "require-dev": {
-    "codeception/codeception": "^2.2",
-    "league/fractal": "^0.13.0",
-    "squizlabs/php_codesniffer": "3.*",
-    "phpro/grumphp": "^0.14.1",
-    "jakub-onderka/php-parallel-lint": "^1.0"
+    "codeception/codeception": "^5.1",
+    "codeception/module-asserts": "^3.0",
+    "phpcompatibility/php-compatibility": "^10.0@alpha",
+    "squizlabs/php_codesniffer": "^3.13 || ^4.0"
   },
   "autoload": {
     "psr-4": {
       "Fei\\Entity\\": "src/"
+    }
+  },
+  "scripts": {
+    "test": "codecept run unit",
+    "phpcs": "phpcs",
+    "compat": "phpcs --standard=phpcompat.xml.dist",
+    "check": [
+      "@phpcs",
+      "@compat",
+      "@test"
+    ]
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
     }
   }
 }
